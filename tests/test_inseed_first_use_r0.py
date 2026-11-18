@@ -36,7 +36,9 @@ class Page(HTMLParser):
             self.links.append(values.get("href", ""))
         if tag == "h1":
             self.in_h1 = True
-        if tag in {"script", "iframe", "form", "object", "embed", "audio", "video"}:
+        if tag == "script" and values.get("type") == "application/ld+json" and not values.get("src"):
+            pass  # inert structured data only; parsed and checked in test_inseed_candidate_r2.py
+        elif tag in {"script", "iframe", "form", "object", "embed", "audio", "video"}:
             self.bad.append("unexpected_active_element:" + tag)
         if any(k.lower().startswith("on") for k in values):
             self.bad.append("inline_event_handler")
@@ -55,6 +57,14 @@ def page():
     p = Page()
     p.feed(HTML)
     return p
+
+
+# Exact external links deliberately added on main (266678b, 2026-11-23). Exact match only.
+EXACT_EXTERNAL_ALLOWLIST = {
+    "https://cocivium.github.io/CoPolitic-site/press.html",
+    "https://www.linkedin.com/in/richardballard/",
+    "https://rickpublic.substack.com/",
+}
 
 
 class InSeedFirstUseTests(unittest.TestCase):
@@ -92,18 +102,20 @@ class InSeedFirstUseTests(unittest.TestCase):
         self.assertNotIn('style="display:none"', source)
 
     def test_public_links_with_consented_email_only(self):
+        # R2: no mailto until an inbox owner is verified (contact@inseed.com
+        # first appeared in this candidate's own commit 241a14f; no prior source).
         p = page()
         for href in p.links:
             if href.startswith("#"):
                 continue
-            if href.startswith("mailto:"):
-                self.assertEqual(urlsplit(href).path, "contact@inseed.com")
+            self.assertFalse(href.startswith("mailto:"), "HOLD_UNVERIFIED_INBOX")
+            if href in EXACT_EXTERNAL_ALLOWLIST:
                 continue
             u = urlsplit(href)
             self.assertEqual(u.scheme, "https")
             self.assertEqual(u.netloc, "github.com")
             self.assertTrue(u.path.startswith("/CoCivium/"))
-        self.assertEqual(len([x for x in p.links if x.startswith("mailto:")]), 1)
+        self.assertEqual(len([x for x in p.links if x.startswith("mailto:")]), 0)
 
     def test_evidence_and_commercial_separation_disclosed(self):
         t = " ".join(page().text).lower()
@@ -131,7 +143,9 @@ class InSeedFirstUseTests(unittest.TestCase):
         p = page()
         self.assertNotIn("img", p.tags)
         self.assertNotIn("form", p.tags)
-        self.assertNotIn("script", p.tags)
+        # R2: exactly one inert inline JSON-LD block; no executable script.
+        scripts = [a for t, a in p.attrs if t == "script"]
+        self.assertEqual(scripts, [{"type": "application/ld+json"}])
         self.assertNotIn("@import", HTML.lower())
         self.assertNotIn("<link rel=\"stylesheet\"", HTML.lower())
         self.assertNotIn("https://fonts.", HTML.lower())
@@ -279,8 +293,10 @@ class InSeedFirstUseTests(unittest.TestCase):
         # A bounded public fetch previously observed Cloudflare Insights
         # augmentation; a later fetch did not. Neither is a release pass.
         source = HTML.lower()
-        self.assertIn("this page's source includes no contact form or tracking scripts", source)
-        self.assertIn("hosting-level cookies and analytics have not been independently verified", source)
+        # Updated 2026-11-29 to main 6b27d24 wording (main's own test still expected the older phrase).
+        self.assertIn("no source-authored contact form or tracking code", source)
+        self.assertIn("cloudflare web analytics beacon", source)
+        self.assertIn("has not been independently audited", source)
         self.assertNotIn("this page does not collect form submissions, set cookies or run analytics", source)
         self.assertNotIn("we do not use analytics", source)
 

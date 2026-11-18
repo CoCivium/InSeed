@@ -68,3 +68,14 @@
 The visible draft homepage now says only that its **source** contains no contact form or tracking scripts and that hosting-level cookies and analytics remain unverified. Its new source regression check rejects the prior unqualified served-page privacy claim. Both changes are **source-only**, not live deployment, analytics disablement, a published privacy policy or independent receiver acknowledgment.
 
 **CoGuardian:** HOST_AUGMENTATION_UNBOUND | PRIVACY_CLAIM_CORRECTED_IN_REVIEW_SOURCE | PUBLIC_RELEASE_HOLD. **CoVault:** KEEP_MASTER, no drain. **CoNod:** one source correction and regression gate, not a second publishing pipeline.
+
+## Trust hotfix corrections (dispatcher session, rebuilt 2026-11-29 on main 6b27d24) (November 18, 2026, Claude session; read-only)
+
+Base: `candidate/inseed-human-first-site-r0-20261117` at `65e03cead928c6469138ed8b09dc30c59531e6bb` (PR #1). Original text above is preserved; these entries correct or extend it.
+
+1. **Correction: contact address provenance.** The R0 text calls `contact@inseed.com` a "previously published contact address". `git log --all -S contact@inseed.com` finds it first in this branch's own commit `241a14f` (2026-11-17); no earlier source in `CoCivium/InSeed`, and none was located in `CoCivium/CoCivium`. R2 removes the mailto and routes visitors to public GitHub issues until an inbox owner is verified.
+2. **New finding: unverified payment destinations were still served.** R0/R1 left 16 tracked files under `board/`, `api/`, `docs/` and `scripts/` carrying an invalid BTC placeholder (`bc1qtib…generated`; bech32 forbids b, i, o) and an ETH address with no verified owner. Under branch-root Pages these would be publicly served. R2 replaces both literals via `tools/redact_unverified_wallets.py` (deterministic, idempotent) and adds a tree-wide test that fails on any BTC/EVM-looking address.
+3. **Still unaddressed: free-text "blanket auth" / "you hereby auth" language** remains in roughly 80 legacy `board/` and `api/` files. It grants nothing. Removing it cleanly means publishing only an allowlist (homepage, CNAME, .nojekyll), which is a Pages settings change requiring verified admin authority. **HOLD.**
+4. **Machine-readable parity added:** one inline schema.org JSON-LD block whose name, description, language and URL are test-bound to the visible title, meta description, `lang` and canonical link. No offers, prices, people or contact points.
+
+`R2_CANDIDATE_SOURCE_ONLY | MAIN_UNCHANGED | NO_PUSH | RELEASE_HOLD`

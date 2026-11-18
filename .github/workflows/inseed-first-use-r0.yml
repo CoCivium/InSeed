@@ -3,7 +3,12 @@ on:
   pull_request:
     paths:
       - "index.html"
-      - "tests/test_inseed_first_use_r0.py"
+      - "tests/**"
+      - "board/**"
+      - "api/**"
+      - "docs/**"
+      - "scripts/**"
+      - "tools/**"
       - ".github/workflows/**"
       - "**/*.ps1"
       - "CNAME"
@@ -25,4 +30,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify source-only semantics and no hidden directives
-        run: python -B -m unittest discover -s tests -p 'test_inseed_first_use_r0.py' -v
+        run: python -B -m unittest discover -s tests -p 'test_inseed_*.py' -v

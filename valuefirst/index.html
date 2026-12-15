@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try a private, local website self-review and inspect a real InSeed before-and-after correction.">
+<link rel="canonical" href="https://inseed.com/valuefirst/">
+<title>ValueFirst | One useful website improvement</title>
+<style>
+:root{color-scheme:light;--ink:#18312f;--muted:#3e5a56;--paper:#f2f8f5;--line:#b2c8be;--accent:#075f49;--soft:#e4f1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main,header,footer{max-width:54rem;margin:auto;padding:1.25rem}header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a45a00;outline-offset:3px}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.04em;margin:.5rem 0 1rem}h2{font-size:1.5rem;line-height:1.25;margin:0 0 .6rem}
+p{margin:.5rem 0 1rem}.kicker{font-weight:750;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+section{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin:1.4rem 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}.stat{background:var(--soft);border-radius:.65rem;padding:.9rem;min-width:0}.stat strong{display:block;font-size:1.6rem;line-height:1.3}
+.muted{color:var(--muted)}.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,14rem);gap:1rem;border-top:1px solid var(--line);padding:1rem 0;align-items:center}
+.item label{font-weight:700}.item p{font-size:.9rem;margin:.2rem 0 0;color:var(--muted)}
+select,button,textarea{font:inherit;border-radius:.45rem;border:1px solid #78958a;padding:.65rem;background:#fff;color:var(--ink);min-height:44px;max-width:100%}
+button{cursor:pointer;font-weight:700}.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}textarea{width:100%;min-height:12rem;resize:vertical}.skip{position:absolute;left:.5rem;top:-8rem;background:white;padding:.5rem;z-index:2}.skip:focus{top:.5rem}
+footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+@media(max-width:540px){.item{grid-template-columns:1fr;gap:.5rem}.stats{grid-template-columns:1fr 1fr}}
+@media print{header,button,.skip{display:none}body{background:white}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://inseed.com/">InSeed home</a><span class="muted">ValueFirst / research preview</span></header>
+<main id="main">
+<p class="kicker">Assess. Correct. Verify.</p>
+<h1>One useful improvement, with evidence.</h1>
+<p>Start with a real problem on a website. Check it, make a small authorized correction and verify the result. Keep the evidence and the option to leave.</p>
+<section aria-labelledby="case">
+<h2 id="case">A real first correction</h2>
+<p>On December 15, 2026, InSeed tested this approach on its own website.</p>
+<div class="stats"><div class="stat">Before<strong>404</strong>Missing sitemap</div><div class="stat">After<strong>200</strong>Reviewed sitemap available over HTTPS</div></div>
+<p><a href="https://inseed.com/sitemap.xml">Inspect the live sitemap</a> or <a href="https://github.com/CoCivium/InSeed/pull/8">review the exact source change</a>. The dated observation verified the reviewed XML bytes and confirmed that the homepage remained available.</p>
+<p class="muted">This is evidence of one technical correction, not improved rankings, sales, paying customers or a comprehensive website audit. The live site may change after the observation.</p>
+</section>
+<section aria-labelledby="review">
+<h2 id="review">Try a private website self-review</h2>
+<p>Open a website you own or are authorized to review in another tab. Record what you actually observe. This exercise does not scan the site, send a request to it, or independently verify your answers.</p>
+<form id="review-form">
+<div class="item"><div><label for="https">Trusted HTTPS</label><p>Open the intended homepage. Confirm the address and absence of certificate warnings. Do not bypass warnings.</p></div><select id="https"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="item"><div><label for="sitemap">Search sitemap</label><p>For a public site intended to be indexed, locate its sitemap and check the listed addresses against intended pages.</p></div><select id="sitemap"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="item"><div><label for="mobile">Mobile reading</label><p>Read the first screen on a narrow device and check whether content or controls run off the edge.</p></div><select id="mobile"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="item"><div><label for="keyboard">Keyboard navigation</label><p>Use Tab and Enter to reach the key controls. Check visible focus. This is not a full accessibility audit.</p></div><select id="keyboard"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="item"><div><label for="contact">Useful next step</label><p>Can a visitor understand what is offered and find an appropriate, clearly described next action?</p></div><select id="contact"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="item"><div><label for="privacy">Privacy and claims</label><p>Check whether the visible page avoids unnecessary personal information and clearly qualifies claims. Do not submit private details.</p></div><select id="privacy"><option value="unknown">Not checked</option><option value="ok">Observed working</option><option value="issue">Needs attention</option><option value="na">Not applicable</option></select></div>
+<div class="actions"><button class="primary" type="submit">Create my review plan</button><button type="reset">Reset</button></div>
+<p id="summary" role="status" aria-live="polite">Nothing assessed yet.</p>
+<label for="plan"><strong>Your portable plan</strong></label>
+<p class="muted">Select and copy the text to keep it. Your choices remain in this page; there is no account, upload, storage or automatic submission by this tool. Your browser may retain form state.</p>
+<textarea id="plan" readonly aria-describedby="summary" placeholder="Create a review plan to see the next steps."></textarea>
+<noscript><p>JavaScript is disabled. Use the six checks above and write down the observed issue, proposed correction, permission needed and verification step.</p></noscript>
+</form>
+</section>
+<section aria-labelledby="pilot">
+<h2 id="pilot">What a pilot would test</h2>
+<p>Choose one observed issue. Agree scope and authorization with the owner, preserve the previous version, make the correction and compare the same check afterward. Measure usefulness and cost before considering maintenance. The owner retains the work and the right to choose another provider.</p>
+<p><a href="https://inseed.com/#contact">See InSeed's existing project discussion route</a>. This is an experimental self-review and public evidence example, not an available paid service, automated assessment, price or support commitment.</p>
+</section>
+</main>
+<footer>ValueFirst research preview R0 / InSeed. No analytics or automatic data submission by this page. Report only non-sensitive observations through an appropriate route.</footer>
+<script>
+"use strict";
+const checks=[
+["https","Trusted HTTPS","Confirm the intended host and normal certificate validation; correct routing or certificate with the owner before retesting."],
+["sitemap","Search sitemap","Check the intended canonical URLs; add or correct a sitemap only where indexing is appropriate, then retrieve and parse it."],
+["mobile","Mobile reading","Fix one reproduced overflow or readability issue and repeat the same narrow-screen task."],
+["keyboard","Keyboard navigation","Correct one inaccessible control or focus problem, then repeat the keyboard task."],
+["contact","Useful next step","Clarify one confusing action or claim and ask an independent consenting visitor to find the intended next step."],
+["privacy","Privacy and claims","Review the visible issue with the owner; remove inappropriate disclosure or qualify unsupported claims. Do not reproduce private details in a public report."]];
+const form=document.getElementById("review-form"),plan=document.getElementById("plan"),summary=document.getElementById("summary");
+form.addEventListener("submit",e=>{e.preventDefault();const groups={issue:[],unknown:[],ok:[],na:[]};
+for(const [id,label,action] of checks){const state=document.getElementById(id).value;groups[state].push({label,action});}
+const lines=["ValueFirst / self-reported website review","Not an independent audit. No changes have been made.",""];
+for(const [key,title] of [["issue","Observed issues: review first"],["unknown","Unverified: check before deciding"],["ok","Reported working"],["na","Marked not applicable"]]){
+lines.push(title+" ("+groups[key].length+")");if(!groups[key].length)lines.push("- None");
+for(const x of groups[key])lines.push("- "+x.label+((key==="issue"||key==="unknown")?": "+x.action:""));lines.push("");}
+lines.push("For the elected issue, record: baseline, scope, owner permission, correction, rollback, same-check readback and remaining uncertainty.");
+plan.value=lines.join("\n");summary.textContent=groups.issue.length+" reported issues; "+groups.unknown.length+" not checked; "+groups.ok.length+" reported working; "+groups.na.length+" not applicable. No independent verification.";
+});
+form.addEventListener("reset",()=>{plan.value="";summary.textContent="Nothing assessed yet.";});
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zFg66AuLRUmhy9eYn3WiFSFYCQ1zfhqu+SeuGgrF/cw='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Try a private, local website self-review and inspect a real InSeed before-and-after correction.">
 <link rel="canonical" href="https://inseed.com/valuefirst/">
@@ -52,7 +54,7 @@ footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 <div class="actions"><button class="primary" type="submit">Create my review plan</button><button type="reset">Reset</button></div>
 <p id="summary" role="status" aria-live="polite">Nothing assessed yet.</p>
 <label for="plan"><strong>Your portable plan</strong></label>
-<p class="muted">Select and copy the text to keep it. Your choices remain in this page; there is no account, upload, storage or automatic submission by this tool. Your browser may retain form state.</p>
+<p class="muted">Select and copy the text to keep it. This tool does not upload or store your choices. The page restricts scripts and outgoing connections; your browser may retain form state. The hosting service may record ordinary access requests. For offline use, save the HTML source and open it locally.</p>
 <textarea id="plan" readonly aria-describedby="summary" placeholder="Create a review plan to see the next steps."></textarea>
 <noscript><p>JavaScript is disabled. Use the six checks above and write down the observed issue, proposed correction, permission needed and verification step.</p></noscript>
 </form>
@@ -63,7 +65,7 @@ footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 <p><a href="https://inseed.com/#contact">See InSeed's existing project discussion route</a>. This is an experimental self-review and public evidence example, not an available paid service, automated assessment, price or support commitment.</p>
 </section>
 </main>
-<footer>ValueFirst research preview R0 / InSeed. No analytics or automatic data submission by this page. Report only non-sensitive observations through an appropriate route.</footer>
+<footer>ValueFirst research preview R1 / InSeed. Local-only review choices; no form submission. Hosting access logs may exist. Report only non-sensitive observations through an appropriate route.</footer>
 <script>
 "use strict";
 const checks=[
